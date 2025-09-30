@@ -97,6 +97,37 @@ npx hardhat deploy --network sepolia
 
 ---
 
+---
+
+## Filebase API
+
+**Website:** https://console.filebase.com/
+
+**Buckets:** Create Bucket -> Configure Bucket -> Custom CORS
+
+**Paste:** [
+  {
+    "ExposeHeaders": [
+      "ETag"
+    ],
+    "AllowedHeaders": [
+      "*"
+    ],
+    "AllowedMethods": [
+      "GET",
+      "PUT",
+      "POST",
+      "DELETE"
+    ],
+    "AllowedOrigins": [
+      "http://localhost:3000",
+      "https://yourdomain.com"
+    ]
+  }
+]
+
+---
+
 ## Frontend Setup
 
 Inside `packages/site/`, create a `.env.local` file:
