@@ -1,134 +1,159 @@
-# FHEVM React Template
+# Encrypted Will
 
-The FHEVM React Template is an ultra-minimal React project for building and running an FHEVM-enabled dApp.
-It works alongside the [fhevm-hardhat-template](https://github.com/zama-ai/fhevm-hardhat-template)
-and provides a simple development frontend for interacting with the `FHECounter.sol` contract.
+**Encrypted Will** leverages Fully Homomorphic Encryption (FHE) to bridge traditional estate planning with Web3. It allows you to securely leave a digital Will for your loved ones including private messages, images (or documents), and crypto assets in a confidential way.  
 
-This template also illustrates how to run your FHEVM-dApp on both Sepolia as well as a local Hardhat Node (much faster).
+Only the designated **Will Receiver** can access the contents. The data remains hidden from the public while still being verifiable on the blockchain.
 
-## Features
+---
 
-- **@zama-fhe/relayer-sdk**: Fully Homomorphic Encryption for Ethereum Virtual Machine
-- **React**: Modern UI framework for building interactive interfaces
-- **Next.js**: Next-generation frontend build tool
-- **Tailwind**: Utility-first CSS framework for rapid UI development
+## UI Preview
 
-## Requirements
+![Will Maker Dashboard](./images/will-maker-dashboard.png)
 
-- You need to have Metamask browser extension installed on your browser.
+![Will Receiver Dashboard](./images/will-receiver-dashboard.png)
 
-## Local Hardhat Network (to add in MetaMask)
+---
 
-Follow the step-by-step guide in the [Hardhat + MetaMask](https://docs.metamask.io/wallet/how-to/run-devnet/) documentation to set up your local devnet using Hardhat and MetaMask.
+## Project Structure
 
-- Name: Hardhat
-- RPC URL: http://127.0.0.1:8545
-- Chain ID: 31337
-- Currency symbol: ETH
-
-## Install
-
-1. Clone this repository.
-2. From the repo root, run:
-
-```sh
-npm install
 ```
+packages/fhevm-hardhat-template
+├── artifacts/
+│   └── contracts/
+│       └── EncryptedWill.sol/
+│           └── EncryptedWill.dbg.json
+│           └── EncryptedWill.json
+├── contracts/
+│   └── EncryptedWill.sol
+├── deploy/
+│   └── deploy.ts
+├── tasks/
+├── test/
+├── hardhat.config.ts
+└── package.json
+
+packages/site
+├── abi/
+│   └── EncryptedWill.ts
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── providers.tsx
+├── components/
+│   ├── WillMakerDashboard.tsx
+│   └── WillReceiverDashboard.tsx
+├── hooks/
+│   └── useEncryptedWill.tsx
+├── lib/
+│   └── filebase.ts
+```
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/username/repository-name.git
+cd your-root-folder
+
+npm install
+npm install fhevmjs ethers@6
+npm install @fhevm/react
+```
+
+---
+
+## Hardhat Setup
+
+```bash
+cd packages/fhevm-hardhat-template
+
+npx hardhat vars set INFURA_API_KEY
+# Paste your Infura API key
+
+npx hardhat vars set MNEMONIC
+# Paste your wallet mnemonic (use a dummy wallet)
+```
+
+---
+
+## Deployment
+
+Run locally with:
+
+```bash
+cd packages/fhevm-hardhat-template
+npx hardhat deploy --network localfhevm
+```
+
+Deploy on Sepolia with:
+
+```bash
+npx hardhat deploy --network sepolia
+```
+
+> **Note:** This version is preconfigured to run on `localfhevm`.
+
+---
+
+## Frontend Setup
+
+Inside `packages/site/`, create a `.env.local` file:
+
+```
+NEXT_PUBLIC_INFURA_API_KEY=your_infura_api_key
+
+# Filebase Configuration
+NEXT_PUBLIC_FILEBASE_RPC=https://rpc.filebase.io
+NEXT_PUBLIC_FILEBASE_ACCESS_KEY=your_access_key
+NEXT_PUBLIC_FILEBASE_SECRET_KEY=your_secret_key
+NEXT_PUBLIC_FILEBASE_BUCKET=your_bucket_name
+```
+
+---
+
+## Local Wallet Network (MetaMask)
+
+- **Name:** Localhost 8545  
+- **RPC URL:** http://localhost:8545/  
+- **Chain ID:** 31337  
+- **Currency Symbol:** ETH  
+
+---
 
 ## Quickstart
 
-1. Setup your hardhat environment variables:
+1. Start a local Hardhat node (new terminal):  
+   ```bash
+   npm run hardhat-node
+   ```
+2. Launch the frontend in mock mode:  
+   ```bash
+   npm run dev:mock
+   ```
+3. Open [http://localhost:3000](http://localhost:3000) in your browser (with MetaMask installed).  
+4. Connect as either a **Will Maker** or a **Will Receiver**.  
 
-Follow the detailed instructions in the [FHEVM documentation](https://docs.zama.ai/protocol/solidity-guides/getting-started/setup#set-up-the-hardhat-configuration-variables-optional) to setup `MNEMONIC` + `INFURA_API_KEY` Hardhat environment variables
+---
 
-2. Start a local Hardhat node (new terminal):
+## Secondary Files & Notes
 
-```sh
-# Default RPC: http://127.0.0.1:8545  | chainId: 31337
-npm run hardhat-node
-```
+- **`<root>/packages/site/hooks/metamask`**: Contains hooks for managing the MetaMask wallet provider. These can be adapted or replaced to support other wallets, following **EIP-6963**.  
+- The project is flexible: you can swap out `ethers.js` for React-friendly libraries like **Wagmi** if preferred.  
 
-3. Launch the frontend in mock mode:
+---
 
-```sh
-npm run dev:mock
-```
+## References
 
-4. Start your browser with the Metamask extension installed and open http://localhost:3000
+- [Zama FHEVM Hardhat Template](https://github.com/zama-ai/fhevm-hardhat-template)  
+- [FHEVM Documentation](https://docs.zama.ai/protocol/solidity-guides/)  
+- [Setup Guide: MNEMONIC & INFURA_API_KEY](https://docs.zama.ai/protocol/solidity-guides/getting-started/setup#set-up-the-hardhat-configuration-variables-optional)  
 
-5. Open the Metamask extension to connect to the local Hardhat node
-   i. Select Add network.
-   ii. Select Add a network manually.
-   iii. Enter your Hardhat Network RPC URL, http://127.0.0.1:8545 (or http://localhost:8545).
-   iv. Enter your Hardhat Network chain ID, 31337 (or 0x539 in hexadecimal format).
+## Future Expansion
 
-## Run on Sepolia
-
-1. Deploy your contract on Sepolia Testnet
-
-```sh
-npm run deploy:sepolia
-```
-
-2. In your browser open `http://localhost:3000`
-
-3. Open the Metamask extension to connect to the Sepolia network
-
-## How to fix Hardhat Node + Metamask Errors ?
-
-When using MetaMask as a wallet provider with a development node like Hardhat, you may encounter two common types of errors:
-
-### 1. ⚠️ Nonce Mismatch ❌💥
-
-MetaMask tracks wallet nonces (the number of transactions sent from a wallet). However, if you restart your Hardhat node, the nonce is reset on the dev node, but MetaMask does not update its internal nonce tracking. This discrepancy causes a nonce mismatch error.
-
-### 2. ⚠️ View Function Call Result Mismatch ❌💥
-
-MetaMask caches the results of view function calls. If you restart your Hardhat node, MetaMask may return outdated cached data corresponding to a previous instance of the node, leading to incorrect results.
-
-### ✅ How to Fix Nonce Mismatch:
-
-To fix the nonce mismatch error, simply clear the MetaMask cache:
-
-1. Open the MetaMask browser extension.
-2. Select the Hardhat network.
-3. Go to Settings > Advanced.
-4. Click the "Clear Activity Tab" red button to reset the nonce tracking.
-
-The correct way to do this is also explained [here](https://docs.metamask.io/wallet/how-to/run-devnet/).
-
-### ✅ How to Fix View Function Return Value Mismatch:
-
-To fix the view function result mismatch:
-
-1. Restart the entire browser. MetaMask stores its cache in the extension's memory, which cannot be cleared by simply clearing the browser cache or using MetaMask's built-in cache cleaning options.
-
-By following these steps, you can ensure that MetaMask syncs correctly with your Hardhat node and avoid potential issues related to nonces and cached view function results.
-
-## Project Structure Overview
-
-### Key Files/Folders
-
-- **`<root>/packages/site/fhevm`**: This folder contains the essential hooks needed to interact with FHEVM-enabled smart contracts. It is meant to be easily copied and integrated into any FHEVM + React project.
-
-- **`<root>/packages/site/hooks/useFHECounter.tsx`**: A simple React custom hook that demonstrates how to use the `useFhevm` hook in a basic use case, serving as an example of integration.
-
-### Secondary Files/Folders
-
-- **`<root>/packages/site/hooks/metamask`**: This folder includes hooks designed to manage the MetaMask Wallet provider. These hooks can be easily adapted or replaced to support other wallet providers, following the EIP-6963 standard,
-- Additionally, the project is designed to be flexible, allowing developers to easily replace `ethers.js` with a more React-friendly library of their choice, such as `Wagmi`.
-
-## Documentation
-
-- [Hardhat + MetaMask](https://docs.metamask.io/wallet/how-to/run-devnet/): Set up your local devnet step by step using Hardhat and MetaMask.
-- [FHEVM Documentation](https://docs.zama.ai/protocol/solidity-guides/)
-- [FHEVM Hardhat](https://docs.zama.ai/protocol/solidity-guides/development-guide/hardhat)
-- [@zama-fhe/relayer-sdk Documentation](https://docs.zama.ai/protocol/relayer-sdk-guides/)
-- [Setting up MNEMONIC and INFURA_API_KEY](https://docs.zama.ai/protocol/solidity-guides/getting-started/setup#set-up-the-hardhat-configuration-variables-optional)
-- [React Documentation](https://reactjs.org/)
-- [FHEVM Discord Community](https://discord.com/invite/zama)
-- [GitHub Issues](https://github.com/zama-ai/fhevm-react-template/issues)
-
-## License
-
-This project is licensed under the BSD-3-Clause-Clear License - see the LICENSE file for details.
+- NFT encryption  
+- Multiple tokens encryption  
+- **Will Maker** additional functions: cancellation, editing, vesting time, deadman switch (check-in)  
+- **Will Receiver** additional functions: delegate or transfer Will assets (upon decryption)  
+- Stronger security using Zama FHE (considering multi-layer contract architecture, if possible)  

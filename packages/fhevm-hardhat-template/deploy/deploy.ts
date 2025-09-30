@@ -1,31 +1,22 @@
-import { DeployFunction } from "hardhat-deploy/types";
 import { HardhatRuntimeEnvironment } from "hardhat/types";
-import { postDeploy } from "postdeploy";
+import { DeployFunction } from "hardhat-deploy/types";
 
 const func: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
-  const { deployer } = await hre.getNamedAccounts();
-  const { deploy } = hre.deployments;
+  const { deployments, getNamedAccounts } = hre;
+  const { deploy } = deployments;
+  const { deployer } = await getNamedAccounts();
 
-  const chainId = await hre.getChainId();
-  const chainName = hre.network.name;
+  console.log("Deploying EncryptedWill with account:", deployer);
 
-  const contractName = "FHECounter";
-  const deployed = await deploy(contractName, {
+  const contract = await deploy("EncryptedWill", {
     from: deployer,
+    args: [], // no constructor args
     log: true,
+    autoMine: true, // speed up deployment on local testnet
   });
 
-  console.log(`${contractName} contract address: ${deployed.address}`);
-  console.log(`${contractName} chainId: ${chainId}`);
-  console.log(`${contractName} chainName: ${chainName}`);
-
-  // Generates:
-  //  - <root>/packages/site/abi/FHECounterABI.ts
-  //  - <root>/packages/site/abi/FHECounterAddresses.ts
-  postDeploy(chainName, contractName);
+  console.log("EncryptedWill deployed to:", contract.address);
 };
 
 export default func;
-
-func.id = "deploy_fheCounter"; // id required to prevent reexecution
-func.tags = ["FHECounter"];
+func.tags = ["EncryptedWill"];

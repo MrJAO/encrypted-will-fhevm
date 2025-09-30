@@ -17,5 +17,11 @@
     "hardhat-node": "npx -w ./packages/fhevm-hardhat-template hardhat node --verbose",
     "deploy:sepolia": "npx -w ./packages/fhevm-hardhat-template hardhat deploy --network sepolia",
     "deploy:hardhat-node": "npm run is-hardhat-node-running && npx -w ./packages/fhevm-hardhat-template hardhat deploy --network localhost"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.899.0",
+    "@fhevm/react": "^0.3.0",
+    "ethers": "^6.15.0",
+    "fhevmjs": "^0.6.2"
   }
 }
